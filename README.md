@@ -12,14 +12,18 @@ No third-party dependency is required. Python 3.9+ is enough.
 ```bash
 python -m src.main --help
 python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging'
+python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging' --risk medium --format csv
+python -m src.main --batch-jsonl examples/input.txt --format jsonl
 ```
 
 ## Example
 ```bash
-python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging'
+python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging' --risk medium
 ```
 
 The command prints a concise report and can be used in CI or local automation.
+For marketplace operations, `--batch-jsonl` accepts one listing per row and `--format csv|jsonl` emits review-queue friendly exports.
+AI-assisted listings with medium/high risk, or with no edit description, are marked `requires_review`.
 
 ## Self-check
 ```bash

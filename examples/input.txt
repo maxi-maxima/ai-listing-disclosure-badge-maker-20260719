@@ -1,1 +1,2 @@
-example input for AI Listing Disclosure Badge Maker
+{"title":"Sunny apartment","media":["kitchen.jpg","living-room.jpg"],"ai_used":true,"edits":["virtual staging"],"source":"listing-cms","risk":"medium"}
+{"title":"Garden office","media":["front.jpg"],"ai_used":false,"edits":[],"source":"manual","risk":"low"}

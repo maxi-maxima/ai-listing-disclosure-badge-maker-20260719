@@ -12,14 +12,18 @@ HN discussed NYC requiring landlords/realtors to disclose AI in listings; disclo
 ```bash
 python -m src.main --help
 python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging'
+python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging' --risk medium --format csv
+python -m src.main --batch-jsonl examples/input.txt --format jsonl
 ```
 
 ## 示例
 ```bash
-python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging'
+python -m src.main --title 'Sunny apartment' --media kitchen.jpg --ai-used --edit 'virtual staging' --risk medium
 ```
 
 命令会输出简洁报告，可用于本地自动化或 CI。
+面向批量运营时，可用 `--batch-jsonl` 按行读取 listing，并用 `--format csv|jsonl` 导出审核队列。
+当 AI 辅助 listing 的风险为 medium/high，或未声明具体编辑内容时，会标记 `requires_review`。
 
 ## 自检
 ```bash
